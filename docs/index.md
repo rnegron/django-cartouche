@@ -8,8 +8,9 @@ When running with `DEBUG=True`, django-cartouche:
 
 1. Tracks all `gettext` and `pgettext` calls during request processing
 2. Injects an editor overlay into HTML responses
-3. Makes translated strings clickable and editable
-4. Saves changes directly to your `.po` files and recompiles messages
+3. Highlights strings with visual indicators (blue for translated, amber for untranslated)
+4. Makes strings clickable and editable inline
+5. Saves changes directly to your `.po` files and recompiles messages
 
 ## Quick Start
 

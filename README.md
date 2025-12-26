@@ -1,6 +1,7 @@
 # django-cartouche
 
 ![PyPI - Version](https://img.shields.io/pypi/v/django-cartouche)
+[![Published on Django Packages](https://img.shields.io/badge/Published%20on-Django%20Packages-0c3c26)](https://djangopackages.org/packages/p/django-cartouche/)
 [![CI](https://github.com/rnegron/django-cartouche/actions/workflows/ci.yml/badge.svg)](https://github.com/rnegron/django-cartouche/actions/workflows/ci.yml)
 [![docs](https://app.readthedocs.org/projects/django-cartouche/badge)](https://django-cartouche.readthedocs.io/en/latest/)
 [![codecov](https://codecov.io/github/rnegron/django-cartouche/graph/badge.svg?token=EMRGIAU3UZ)](https://codecov.io/github/rnegron/django-cartouche)
@@ -55,10 +56,30 @@ if settings.DEBUG:
 Set the `lang` attribute on your `<html>` element for locale detection:
 
 ```html
+{% load i18n %}
+<!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 ```
 
 The editor only activates when `DEBUG=True`, but following these practices ensures cartouche is never present in production.
+
+## How It Works
+
+When a page renders, django-cartouche tracks all translation calls (`gettext`, `pgettext`) and injects a manifest of translated strings into the HTML response. The frontend script then walks the DOM, finds matching text, and wraps it in editable spans.
+
+When you edit a string and save (blur or press Enter):
+
+1. The original source string (`msgid`) is used to locate the entry in your `.po` file
+2. The `lang` attribute on `<html>` determines which locale's `.po` file to update
+3. The `.po` file is saved and `compilemessages` runs automatically
+
+For example, if your source is English and you're viewing the site in Spanish (`<html lang="es">`):
+
+- `{% trans "Welcome" %}` displays "Bienvenido" (from `locale/es/LC_MESSAGES/django.po`)
+- Clicking on "Bienvenido" lets you edit the Spanish translation
+- Saving updates `msgstr` in the Spanish `.po` file
+
+To edit translations for a different language, switch your site's active locale first. Each language has its own `.po` file, and the `lang` attribute tells cartouche which one to modify.
 
 ## Demo
 

@@ -60,7 +60,12 @@ Once configured, run your development server:
 python manage.py runserver
 ```
 
-Hover over any translated string to see it highlighted. Click to edit inline. Changes are saved to your `.po` files and messages are recompiled automatically.
+Translated strings appear with visual indicators:
+
+- **Blue underline**: Translated strings (msgstr differs from msgid)
+- **Amber underline**: Untranslated strings (msgstr equals msgid or is empty)
+
+Hover over any string to see it highlighted. Click to edit inline. Changes are saved to your `.po` files and messages are recompiled automatically.
 
 !!! note "Development Only"
     The editor only activates when `DEBUG=True`. Following the configuration above ensures django-cartouche is never present in production.
