@@ -93,7 +93,7 @@ class TestInstallTracker:
         log = get_log()
         assert isinstance(log, list)
 
-    def test_unchanged_message_not_logged(self):
+    def test_untranslated_message_logged_with_flag(self):
         from django.utils import translation
 
         import cartouche.tracking as tracking
@@ -106,5 +106,7 @@ class TestInstallTracker:
         translation.gettext("untranslated_unique_string_12345")
 
         log = get_log()
-        # Should not log since message == result
-        assert len([e for e in log if e.msgid == "untranslated_unique_string_12345"]) == 0
+        # Should log with translated=False so users can add new translations
+        entries = [e for e in log if e.msgid == "untranslated_unique_string_12345"]
+        assert len(entries) == 1
+        assert entries[0].translated is False
