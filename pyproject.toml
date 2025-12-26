@@ -14,9 +14,12 @@ dependencies = [
     "polib>=1.2",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
-    "ruff>=0.8",
+    "ruff>=0.14.10",
+    "pytest>=9.0.2",
+    "pytest-django>=4.11.1",
+    "pytest-cov>=7.0",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -43,3 +46,13 @@ ignore = [
 
 [tool.ruff.lint.isort]
 known-first-party = ["cartouche"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["src", "."]
+
+[tool.coverage.run]
+source = ["src/cartouche"]
+
+[tool.coverage.report]
+fail_under = 90

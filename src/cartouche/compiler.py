@@ -1,5 +1,3 @@
-"""Find and update .po translation entries."""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -19,10 +17,7 @@ def find_po_entry(
     locale: str,
     context: str | None = None,
 ) -> tuple[Path, polib.POFile, polib.POEntry] | None:
-    """Search locale paths for a .po file containing this msgid.
-
-    Returns (po_path, po_file, entry) tuple or None if not found.
-    """
+    """Returns (po_path, po_file, entry) or None if not found."""
     for locale_dir in _locale_dirs():
         po_path = locale_dir / locale / "LC_MESSAGES" / "django.po"
         if not po_path.exists():
@@ -40,10 +35,7 @@ def update_translation(
     locale: str,
     context: str | None = None,
 ) -> Path | None:
-    """Update msgstr in the .po file and recompile.
-
-    Returns the .po path on success, None if msgid not found.
-    """
+    """Returns .po path on success, None if msgid not found."""
     result = find_po_entry(msgid, locale, context)
     if not result:
         return None
@@ -57,7 +49,6 @@ def update_translation(
 
 
 def _locale_dirs() -> Iterator[Path]:
-    """Yield all locale directories: LOCALE_PATHS + app locales."""
     yield from (Path(p) for p in getattr(settings, "LOCALE_PATHS", []))
     for config in apps.get_app_configs():
         app_locale = Path(config.path) / "locale"

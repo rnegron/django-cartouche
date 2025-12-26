@@ -1,5 +1,3 @@
-"""Views for saving translation edits."""
-
 from __future__ import annotations
 
 import json
@@ -9,7 +7,7 @@ from django.conf import settings
 from django.http import HttpResponseForbidden, JsonResponse
 from django.views.decorators.http import require_POST
 
-from .compiler import update_translation
+from cartouche.compiler import update_translation
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponse
@@ -17,7 +15,6 @@ if TYPE_CHECKING:
 
 @require_POST
 def save(request: HttpRequest) -> HttpResponse:
-    """Save an edited translation to the .po file."""
     if not settings.DEBUG:
         return HttpResponseForbidden()
 

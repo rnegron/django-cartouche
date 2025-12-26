@@ -1,5 +1,3 @@
-"""Middleware for injecting the translation manifest into HTML responses."""
-
 from __future__ import annotations
 
 import json
@@ -9,15 +7,13 @@ from django.conf import settings
 from django.middleware.csrf import get_token
 from django.templatetags.static import static
 
-from .tracking import clear_log, get_log
+from cartouche.tracking import clear_log, get_log
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponse
 
 
 class CartoucheMiddleware:
-    """Inject translation manifest and editor assets into HTML responses."""
-
     def __init__(self, get_response: object) -> None:
         self.get_response = get_response
 

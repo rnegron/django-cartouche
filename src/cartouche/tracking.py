@@ -1,5 +1,3 @@
-"""Per-request translation call tracking via gettext patching."""
-
 from __future__ import annotations
 
 from contextvars import ContextVar
@@ -15,15 +13,12 @@ _installed: bool = False
 
 @dataclass(slots=True)
 class TranslationEntry:
-    """A logged translation call."""
-
     msgid: str
     msgstr: str
     context: str | None = None
 
 
 def get_log() -> list[TranslationEntry]:
-    """Get the translation log for the current request context."""
     try:
         return _log.get()
     except LookupError:
@@ -33,15 +28,11 @@ def get_log() -> list[TranslationEntry]:
 
 
 def clear_log() -> None:
-    """Clear the translation log for the current request context."""
     _log.set([])
 
 
 def install_tracker() -> None:
-    """Patch Django's gettext and pgettext to log translation calls.
-
-    Safe to call multiple times; only installs once.
-    """
+    """Safe to call multiple times; only installs once."""
     global _installed  # noqa: PLW0603
     if _installed:
         return
