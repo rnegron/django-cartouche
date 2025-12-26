@@ -1,5 +1,9 @@
 # django-cartouche
 
+![PyPI - Version](https://img.shields.io/pypi/v/django-cartouche)
+
+[![CI](https://github.com/rnegron/django-cartouche/actions/workflows/ci.yml/badge.svg)](https://github.com/rnegron/django-cartouche/actions/workflows/ci.yml)
+
 [![codecov](https://codecov.io/github/rnegron/django-cartouche/graph/badge.svg?token=EMRGIAU3UZ)](https://codecov.io/github/rnegron/django-cartouche)
 
 Inline .po translation editing for Django. Click on any translated string in the browser to edit it directly during development.

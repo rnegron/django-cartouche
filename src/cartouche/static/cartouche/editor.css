@@ -1,16 +1,45 @@
+:root {
+  --cartouche-color: #3b82f6;
+  --cartouche-color-light: #eff6ff;
+  --cartouche-untranslated: #f59e0b;
+  --cartouche-untranslated-light: #fffbeb;
+}
+
 .cartouche {
   cursor: text;
   border-radius: 2px;
-  transition: outline 0.1s, background-color 0.15s;
+  transition: outline 0.1s, background-color 0.15s, text-decoration-color 0.15s;
+
+  /* Always-visible indicator */
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--cartouche-color) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .cartouche:hover {
-  outline: 1px dashed #3b82f6;
+  outline: 1px dashed var(--cartouche-color);
+  text-decoration-color: var(--cartouche-color);
 }
 
 .cartouche:focus {
-  outline: 2px solid #3b82f6;
-  background: #eff6ff;
+  outline: 2px solid var(--cartouche-color);
+  background: var(--cartouche-color-light);
+  text-decoration: none;
+}
+
+.cartouche--untranslated {
+  text-decoration-color: color-mix(in srgb, var(--cartouche-untranslated) 50%, transparent);
+}
+
+.cartouche--untranslated:hover {
+  outline-color: var(--cartouche-untranslated);
+  text-decoration-color: var(--cartouche-untranslated);
+}
+
+.cartouche--untranslated:focus {
+  outline-color: var(--cartouche-untranslated);
+  background: var(--cartouche-untranslated-light);
 }
 
 .cartouche--saving {
@@ -20,8 +49,16 @@
 
 .cartouche--ok {
   background: #bbf7d0;
+  text-decoration: none;
 }
 
 .cartouche--err {
   background: #fecaca;
+  text-decoration: none;
+}
+
+@media (forced-colors: active) {
+  .cartouche {
+    text-decoration-style: dotted;
+  }
 }

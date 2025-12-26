@@ -16,6 +16,7 @@ class TranslationEntry:
     msgid: str
     msgstr: str
     context: str | None = None
+    translated: bool = True
 
 
 def get_log() -> list[TranslationEntry]:
@@ -44,14 +45,18 @@ def install_tracker() -> None:
 
     def tracked_gettext(message: str) -> str:
         result = _original_gettext(message)
-        if message != result:
-            get_log().append(TranslationEntry(msgid=message, msgstr=result))
+        get_log().append(
+            TranslationEntry(msgid=message, msgstr=result, translated=(message != result))
+        )
         return result
 
     def tracked_pgettext(context: str, message: str) -> str:
         result = _original_pgettext(context, message)
-        if message != result:
-            get_log().append(TranslationEntry(msgid=message, msgstr=result, context=context))
+        get_log().append(
+            TranslationEntry(
+                msgid=message, msgstr=result, context=context, translated=(message != result)
+            )
+        )
         return result
 
     translation.gettext = tracked_gettext

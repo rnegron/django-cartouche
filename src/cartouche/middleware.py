@@ -44,7 +44,12 @@ class CartoucheMiddleware:
         for entry in get_log():
             key = (entry.msgid, entry.context)
             if key not in seen:
-                seen[key] = {"msgid": entry.msgid, "msgstr": entry.msgstr, "ctx": entry.context}
+                seen[key] = {
+                    "msgid": entry.msgid,
+                    "msgstr": entry.msgstr,
+                    "ctx": entry.context,
+                    "translated": entry.translated,
+                }
         return {
             "t": list(seen.values()),
             "csrf": get_token(request),

@@ -38,7 +38,7 @@
       const after = text.slice(idx + msgstr.length);
 
       const span = document.createElement("span");
-      span.className = "cartouche";
+      span.className = entry.translated ? "cartouche" : "cartouche cartouche--untranslated";
       span.contentEditable = "true";
       span.textContent = msgstr;
       span.dataset.msgid = entry.msgid;

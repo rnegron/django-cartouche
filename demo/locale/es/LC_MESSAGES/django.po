@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-cartouche 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"POT-Creation-Date: 2025-12-26 10:23-0400\n"
 "PO-Revision-Date: 2025-01-01 00:00+0000\n"
 "Last-Translator: Demo <demo@example.com>\n"
 "Language-Team: Spanish\n"
@@ -16,18 +16,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: app/views.py
+#: app/templates/app/index.html:27
+msgid "Untranslated Strings"
+msgstr ""
+
+#: app/views.py:8
 msgid "Welcome"
 msgstr "Bienvenido"
 
-#: app/views.py
+#: app/views.py:9
 msgid "Hello, world!"
 msgstr "Hola, mundo!"
 
-#: app/views.py
+#: app/views.py:10
 msgid "This is a demo of django-cartouche."
 msgstr "Esta es una demo de django-cartouche."
 
-#: app/views.py
-msgid "Click on any translated text to edit it inline."
-msgstr "Haz clic en cualquier texto traducido para editarlo en linea."
+#: app/views.py:11
+msgid "Blue underline = translated. Orange = untranslated. Click to edit."
+msgstr ""
+"Subrayado azul = traducido. Naranja = sin traducir. Haz clic para editar."
+
+#: app/views.py:13
+msgid "This string has no translation yet."
+msgstr ""
+
+#: app/views.py:14
+msgid "Add a translation by clicking here."
+msgstr ""
