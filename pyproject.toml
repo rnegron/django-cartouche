@@ -9,10 +9,35 @@ description = "Inline translation string editing for Django"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
+authors = [
+    {name = "Raúl Negrón-Otero", email = "raul.esteban.negron@gmail.com"}
+]
+keywords = ["django", "i18n", "translation", "gettext", "po"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Framework :: Django :: 5.1",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Internationalization",
+]
 dependencies = [
     "django>=4.2",
     "polib>=1.2",
 ]
+
+[project.urls]
+Homepage = "https://github.com/rnegron/django-cartouche"
+Documentation = "https://django-cartouche.readthedocs.io"
+Repository = "https://github.com/rnegron/django-cartouche"
+Changelog = "https://github.com/rnegron/django-cartouche/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
