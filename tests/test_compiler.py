@@ -3,8 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-import pytest
-
 from cartouche.compiler import _locale_dirs, find_po_entry, update_translation
 
 
@@ -62,10 +60,10 @@ class TestFindPoEntry:
         locale_dir.mkdir(parents=True)
         po_path = locale_dir / "django.po"
         po_path.write_text(
-            '''
+            """
 msgid "Hello"
 msgstr "Hola"
-'''
+"""
         )
 
         with patch("cartouche.compiler._locale_dirs", return_value=[tmp_path]):
@@ -81,10 +79,10 @@ msgstr "Hola"
         locale_dir.mkdir(parents=True)
         po_path = locale_dir / "django.po"
         po_path.write_text(
-            '''
+            """
 msgid "Hello"
 msgstr "Hola"
-'''
+"""
         )
 
         with patch("cartouche.compiler._locale_dirs", return_value=[tmp_path]):
@@ -103,11 +101,11 @@ msgstr "Hola"
         locale_dir.mkdir(parents=True)
         po_path = locale_dir / "django.po"
         po_path.write_text(
-            '''
+            """
 msgctxt "greeting"
 msgid "Hello"
 msgstr "Hola amigo"
-'''
+"""
         )
 
         with patch("cartouche.compiler._locale_dirs", return_value=[tmp_path]):
@@ -124,10 +122,10 @@ class TestUpdateTranslation:
         locale_dir.mkdir(parents=True)
         po_path = locale_dir / "django.po"
         po_path.write_text(
-            '''
+            """
 msgid "Hello"
 msgstr "Hola"
-'''
+"""
         )
 
         with (

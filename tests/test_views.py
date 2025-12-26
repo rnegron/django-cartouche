@@ -72,12 +72,14 @@ class TestSaveView:
     def test_with_context(self, rf, tmp_path):
         request = rf.post(
             "/cartouche/save/",
-            data=json.dumps({
-                "msgid": "Hello",
-                "msgstr": "Hola",
-                "locale": "es",
-                "ctx": "greeting",
-            }),
+            data=json.dumps(
+                {
+                    "msgid": "Hello",
+                    "msgstr": "Hola",
+                    "locale": "es",
+                    "ctx": "greeting",
+                }
+            ),
             content_type="application/json",
         )
 
@@ -87,7 +89,7 @@ class TestSaveView:
         ):
             mock_settings.DEBUG = True
             mock_update.return_value = Path("/path/to/django.po")
-            response = save(request)
+            save(request)
 
         mock_update.assert_called_once_with(
             msgid="Hello",

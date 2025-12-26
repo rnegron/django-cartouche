@@ -117,9 +117,7 @@ class TestCall:
 
     def test_injects_into_html(self, rf):
         def get_response(request):
-            return HttpResponse(
-                "<html><body>Content</body></html>", content_type="text/html"
-            )
+            return HttpResponse("<html><body>Content</body></html>", content_type="text/html")
 
         middleware = CartoucheMiddleware(get_response)
         request = rf.get("/")

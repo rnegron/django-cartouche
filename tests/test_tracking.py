@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-import pytest
+import contextlib
 
 from cartouche.tracking import (
     TranslationEntry,
-    _installed,
     _log,
     clear_log,
     get_log,
@@ -27,10 +26,8 @@ class TestTranslationEntry:
 class TestGetLog:
     def test_creates_new_log_when_none_exists(self):
         _log.set([])
-        try:
+        with contextlib.suppress(AttributeError, TypeError):
             del _log.__dict__  # Force LookupError by resetting context
-        except (AttributeError, TypeError):
-            pass
         # Use a fresh context by calling in isolation
         log = get_log()
         assert log == []
@@ -75,7 +72,7 @@ class TestInstallTracker:
 
         clear_log()
         # This will call tracked_gettext
-        result = translation.gettext("test message")
+        translation.gettext("test message")
 
         # If translation differs, it should be logged
         log = get_log()
@@ -91,7 +88,7 @@ class TestInstallTracker:
         install_tracker()
 
         clear_log()
-        result = translation.pgettext("context", "test message")
+        translation.pgettext("context", "test message")
 
         log = get_log()
         assert isinstance(log, list)
@@ -106,7 +103,7 @@ class TestInstallTracker:
 
         clear_log()
         # Use a message that won't be translated (no .po file)
-        result = translation.gettext("untranslated_unique_string_12345")
+        translation.gettext("untranslated_unique_string_12345")
 
         log = get_log()
         # Should not log since message == result
