@@ -12,6 +12,9 @@ django-cartouche is a Django library for inline .po translation editing. It allo
 # Install dependencies
 uv sync
 
+# Run tests with coverage
+pytest --cov
+
 # Run the demo server
 cd demo && python manage.py runserver
 
@@ -24,6 +27,9 @@ cd demo && python manage.py compilemessages
 
 # Extract messages from source
 cd demo && python manage.py makemessages -l es
+
+# Serve docs locally
+mkdocs serve
 ```
 
 ## Commit Conventions

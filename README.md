@@ -1,12 +1,11 @@
 # django-cartouche
 
 ![PyPI - Version](https://img.shields.io/pypi/v/django-cartouche)
-
 [![CI](https://github.com/rnegron/django-cartouche/actions/workflows/ci.yml/badge.svg)](https://github.com/rnegron/django-cartouche/actions/workflows/ci.yml)
-
+[![docs](https://app.readthedocs.org/projects/django-cartouche/badge)](https://django-cartouche.readthedocs.io/en/latest/)
 [![codecov](https://codecov.io/github/rnegron/django-cartouche/graph/badge.svg?token=EMRGIAU3UZ)](https://codecov.io/github/rnegron/django-cartouche)
 
-Inline .po translation editing for Django. Click on any translated string in the browser to edit it directly during development.
+Django [Cartouche](https://en.wikipedia.org/wiki/Cartouche) enables inline (in-HTML) .po translation editing for Django projects. Click on any string marked for translation in your browser to edit it directly during development.
 
 ## Installation
 
@@ -61,12 +60,20 @@ Set the `lang` attribute on your `<html>` element for locale detection:
 
 The editor only activates when `DEBUG=True`, but following these practices ensures cartouche is never present in production.
 
+## Demo
+
+The project ships with a simple demo project so you can see it in action locally:
+
+`cd demo && python manage.py runserver`
+
+Notice how changing the strings in-browser modifies your `.po` files and re-compiles them into `.mo` files.
+
+
 ## Development
 
 ```bash
 uv sync                              # Install dependencies
 uv run pre-commit install            # Install git hooks (one-time)
-cd demo && python manage.py runserver  # Run demo server
 ruff check src/ && ruff format src/  # Lint and format
 pytest --cov                         # Run tests with coverage
 ```
