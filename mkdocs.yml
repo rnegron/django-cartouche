@@ -1,5 +1,5 @@
 site_name: django-cartouche
-site_description:
+site_description: Inline translation string editing for Django
 site_url: https://django-cartouche.readthedocs.io/
 repo_url: https://github.com/rnegron/django-cartouche
 repo_name: django-cartouche
