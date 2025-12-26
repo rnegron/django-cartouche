@@ -1,5 +1,3 @@
-"""URL configuration for demo project."""
-
 from django.urls import include, path
 
 urlpatterns = [
