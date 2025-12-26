@@ -1,0 +1,20 @@
+site_name: django-cartouche
+site_description:
+site_url: https://django-cartouche.readthedocs.io/
+repo_url: https://github.com/rnegron/django-cartouche
+repo_name: django-cartouche
+
+theme:
+  name: readthedocs
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Configuration: configuration.md
+  - Changelog: https://github.com/rnegron/django-cartouche/blob/main/CHANGELOG.md

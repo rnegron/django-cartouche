@@ -26,6 +26,45 @@ cd demo && python manage.py compilemessages
 cd demo && python manage.py makemessages -l es
 ```
 
+## Commit Conventions
+
+This project uses conventional commits enforced by commitizen and pre-commit hooks.
+
+### Setup (one-time)
+
+```bash
+uv run pre-commit install
+```
+
+### Commit Types
+
+- `feat:` - New feature
+- `fix:` - Bug fix
+- `docs:` - Documentation only
+- `style:` - Code style (formatting, no logic change)
+- `refactor:` - Code refactoring (no feature/fix)
+- `perf:` - Performance improvement
+- `test:` - Adding/updating tests
+- `build:` - Build system changes
+- `ci:` - CI configuration
+- `chore:` - Maintenance tasks
+
+### Format
+
+```
+<type>(<scope>): <description>
+
+[optional body]
+```
+
+Breaking changes: Add `!` after type/scope: `feat!: remove deprecated API`
+
+### Interactive Mode
+
+```bash
+uv run cz commit  # Guided commit message creation
+```
+
 ## Architecture
 
 The library consists of four main components that work together:
