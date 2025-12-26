@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "django-cartouche"
 version = "0.1.0"
-description = "Inline .po translation editing for Django"
+description = "Inline translation string editing for Django"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -20,6 +20,9 @@ dev = [
     "pytest>=9.0.2",
     "pytest-django>=4.11.1",
     "pytest-cov>=7.0",
+    "commitizen>=4.1.0",
+    "pre-commit>=4.0.0",
+    "mkdocs>=1.6.1",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -56,3 +59,11 @@ source = ["src/cartouche"]
 
 [tool.coverage.report]
 fail_under = 90
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version_provider = "pep621"
+tag_format = "v$version"
+version_scheme = "pep440"
+major_version_zero = true
+update_changelog_on_bump = true
