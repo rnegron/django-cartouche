@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-import json
 from typing import TYPE_CHECKING
 
 from django.conf import settings
 from django.middleware.csrf import get_token
 from django.templatetags.static import static
+from django.utils.html import json_script
 
 from cartouche.tracking import clear_log, get_log
 
@@ -59,7 +59,7 @@ class CartoucheMiddleware:
         css_url = static("cartouche/editor.css")
         js_url = static("cartouche/editor.js")
         return f"""
-<script id="cartouche-data" type="application/json">{json.dumps(manifest)}</script>
+{json_script(manifest, "cartouche-data")}
 <link rel="stylesheet" href="{css_url}">
 <script src="{js_url}" defer></script>
 """.encode()

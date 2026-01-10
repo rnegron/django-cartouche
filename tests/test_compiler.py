@@ -3,6 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from cartouche.compiler import _locale_dirs, find_po_entry, update_translation
 
 
@@ -168,3 +170,51 @@ msgstr "Hola"
             update_translation("Hello", "Buenos dias", "es")
 
         mock_cache.clear.assert_called_once()
+
+    def test_clears_fuzzy_flag(self, tmp_path):
+        locale_dir = tmp_path / "es" / "LC_MESSAGES"
+        locale_dir.mkdir(parents=True)
+        po_path = locale_dir / "django.po"
+        po_path.write_text(
+            """
+#, fuzzy
+msgid "Hello"
+msgstr "Hola"
+"""
+        )
+
+        with (
+            patch("cartouche.compiler._locale_dirs", return_value=[tmp_path]),
+            patch("cartouche.compiler.call_command"),
+        ):
+            update_translation("Hello", "Buenos dias", "es")
+
+        import polib
+
+        po = polib.pofile(str(po_path))
+        entry = po.find("Hello")
+        assert "fuzzy" not in entry.flags
+        assert entry.msgstr == "Buenos dias"
+
+    def test_raises_on_compilemessages_failure(self, tmp_path):
+        from django.core.management.base import CommandError
+
+        locale_dir = tmp_path / "es" / "LC_MESSAGES"
+        locale_dir.mkdir(parents=True)
+        po_path = locale_dir / "django.po"
+        po_path.write_text(
+            """
+msgid "Hello"
+msgstr "Hola"
+"""
+        )
+
+        with (
+            patch("cartouche.compiler._locale_dirs", return_value=[tmp_path]),
+            patch(
+                "cartouche.compiler.call_command",
+                side_effect=CommandError("msgfmt not found"),
+            ),
+            pytest.raises(RuntimeError, match="compilemessages failed"),
+        ):
+            update_translation("Hello", "Buenos dias", "es")

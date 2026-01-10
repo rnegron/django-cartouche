@@ -43,9 +43,14 @@ def update_translation(
 
     po_path, po, entry = result
     entry.msgstr = new_msgstr
+    if "fuzzy" in entry.flags:
+        entry.flags.remove("fuzzy")
     po.save()
 
-    call_command("compilemessages", locale=[locale], verbosity=0)
+    try:
+        call_command("compilemessages", locale=[locale], verbosity=0)
+    except Exception as e:
+        raise RuntimeError(f"compilemessages failed: {e}") from e
     # Clear Django's translation cache so the new .mo file is loaded on next request
     trans_real._translations.clear()
     return po_path

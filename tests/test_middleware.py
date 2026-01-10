@@ -100,6 +100,23 @@ class TestSnippet:
         assert b"/static/cartouche/editor.css" in snippet
         assert b"/static/cartouche/editor.js" in snippet
 
+    def test_escapes_script_closing_tag_in_translations(self, middleware):
+        manifest = {
+            "t": [{"msgid": "test", "msgstr": "</script><script>alert(1)</script>"}],
+            "csrf": "token",
+        }
+
+        with patch("cartouche.middleware.static") as mock_static:
+            mock_static.side_effect = lambda x: f"/static/{x}"
+            snippet = middleware._snippet(manifest)
+
+        # Should not contain literal </script> inside the JSON
+        # Count script tags: should be exactly 2 (closing cartouche-data and editor.js)
+        assert snippet.count(b"</script>") == 2
+        # Django's json_script uses unicode escapes for < and >
+        assert b"\\u003C" in snippet  # escaped <
+        assert b"\\u003E" in snippet  # escaped >
+
 
 class TestCall:
     def test_clears_log_on_each_request(self, rf):

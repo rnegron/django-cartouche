@@ -18,13 +18,29 @@ def save(request: HttpRequest) -> HttpResponse:
     if not settings.DEBUG:
         return HttpResponseForbidden()
 
-    data = json.loads(request.body)
-    po_path = update_translation(
-        msgid=data["msgid"],
-        new_msgstr=data["msgstr"],
-        locale=data["locale"],
-        context=data.get("ctx"),
-    )
+    try:
+        data = json.loads(request.body)
+    except json.JSONDecodeError as e:
+        return JsonResponse({"ok": False, "error": f"Invalid JSON: {e}"}, status=400)
+
+    msgid = data.get("msgid")
+    msgstr = data.get("msgstr")
+    locale = data.get("locale")
+    if not all([msgid, locale]) or msgstr is None:
+        return JsonResponse(
+            {"ok": False, "error": "Missing required fields: msgid, msgstr, locale"},
+            status=400,
+        )
+
+    try:
+        po_path = update_translation(
+            msgid=msgid,
+            new_msgstr=msgstr,
+            locale=locale,
+            context=data.get("ctx"),
+        )
+    except RuntimeError as e:
+        return JsonResponse({"ok": False, "error": str(e)}, status=500)
 
     if po_path:
         return JsonResponse({"ok": True, "file": str(po_path)})
