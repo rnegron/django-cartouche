@@ -117,6 +117,20 @@ msgstr "Hola amigo"
         _, _, entry = result
         assert entry.msgstr == "Hola amigo"
 
+    def test_skips_unreadable_po_file(self, tmp_path):
+        locale_dir = tmp_path / "es" / "LC_MESSAGES"
+        locale_dir.mkdir(parents=True)
+        po_path = locale_dir / "django.po"
+        po_path.write_text("valid content")
+
+        with (
+            patch("cartouche.compiler._locale_dirs", return_value=[tmp_path]),
+            patch("cartouche.compiler.polib.pofile", side_effect=OSError("unreadable")),
+        ):
+            result = find_po_entry("Hello", "es")
+
+        assert result is None
+
 
 class TestUpdateTranslation:
     def test_updates_and_compiles(self, tmp_path):
@@ -150,26 +164,6 @@ msgstr "Hola"
             result = update_translation("Missing", "No existe", "es")
 
         assert result is None
-
-    def test_clears_translation_cache(self, tmp_path):
-        locale_dir = tmp_path / "es" / "LC_MESSAGES"
-        locale_dir.mkdir(parents=True)
-        po_path = locale_dir / "django.po"
-        po_path.write_text(
-            """
-msgid "Hello"
-msgstr "Hola"
-"""
-        )
-
-        with (
-            patch("cartouche.compiler._locale_dirs", return_value=[tmp_path]),
-            patch("cartouche.compiler.call_command"),
-            patch("cartouche.compiler.trans_real._translations") as mock_cache,
-        ):
-            update_translation("Hello", "Buenos dias", "es")
-
-        mock_cache.clear.assert_called_once()
 
     def test_clears_fuzzy_flag(self, tmp_path):
         locale_dir = tmp_path / "es" / "LC_MESSAGES"

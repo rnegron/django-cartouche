@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from django.conf import settings
 from django.middleware.csrf import get_token
 from django.templatetags.static import static
+from django.urls import reverse
 from django.utils.html import json_script
 
 from cartouche.tracking import clear_log, get_log
@@ -53,6 +54,7 @@ class CartoucheMiddleware:
         return {
             "t": list(seen.values()),
             "csrf": get_token(request),
+            "saveUrl": reverse("cartouche:save"),
         }
 
     def _snippet(self, manifest: dict) -> bytes:

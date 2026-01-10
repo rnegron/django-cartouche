@@ -26,7 +26,10 @@ def save(request: HttpRequest) -> HttpResponse:
     msgid = data.get("msgid")
     msgstr = data.get("msgstr")
     locale = data.get("locale")
-    if not all([msgid, locale]) or msgstr is None:
+    ctx = data.get("ctx")
+
+    # Check required fields exist
+    if msgid is None or msgstr is None or locale is None:
         return JsonResponse(
             {"ok": False, "error": "Missing required fields: msgid, msgstr, locale"},
             status=400,
@@ -37,7 +40,7 @@ def save(request: HttpRequest) -> HttpResponse:
             msgid=msgid,
             new_msgstr=msgstr,
             locale=locale,
-            context=data.get("ctx"),
+            context=ctx,
         )
     except RuntimeError as e:
         return JsonResponse({"ok": False, "error": str(e)}, status=500)

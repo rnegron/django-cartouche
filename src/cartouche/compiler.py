@@ -7,7 +7,6 @@ import polib
 from django.apps import apps
 from django.conf import settings
 from django.core.management import call_command
-from django.utils.translation import trans_real
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -23,7 +22,10 @@ def find_po_entry(
         po_path = locale_dir / locale / "LC_MESSAGES" / "django.po"
         if not po_path.exists():
             continue
-        po = polib.pofile(str(po_path))
+        try:
+            po = polib.pofile(str(po_path))
+        except OSError:
+            continue
         entry = po.find(msgid, msgctxt=context)
         if entry:
             return po_path, po, entry
@@ -51,8 +53,9 @@ def update_translation(
         call_command("compilemessages", locale=[locale], verbosity=0)
     except Exception as e:
         raise RuntimeError(f"compilemessages failed: {e}") from e
-    # Clear Django's translation cache so the new .mo file is loaded on next request
-    trans_real._translations.clear()
+
+    # Django's autoreload watches .mo files and clears translation caches
+    # automatically (see django/utils/translation/reloader.py)
     return po_path
 
 

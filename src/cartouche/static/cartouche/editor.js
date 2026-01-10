@@ -138,9 +138,16 @@
     const newVal = el.textContent.trim();
     if (newVal === el.dataset.orig) return;
 
+    const locale = document.documentElement.lang;
+    if (!locale) {
+      console.error("Cartouche: <html> element missing lang attribute");
+      el.classList.add("cartouche--err");
+      return;
+    }
+
     el.classList.add("cartouche--saving");
     try {
-      const res = await fetch("/cartouche/save/", {
+      const res = await fetch(data.saveUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -149,7 +156,7 @@
         body: JSON.stringify({
           msgid: el.dataset.msgid,
           msgstr: newVal,
-          locale: document.documentElement.lang || "es",
+          locale: locale,
           ctx: el.dataset.ctx || null,
         }),
       });
@@ -157,7 +164,8 @@
       el.classList.toggle("cartouche--ok", result.ok);
       el.classList.toggle("cartouche--err", !result.ok);
       if (result.ok) el.dataset.orig = newVal;
-    } catch {
+    } catch (err) {
+      console.error("Cartouche save failed:", err);
       el.classList.add("cartouche--err");
     } finally {
       el.classList.remove("cartouche--saving");
