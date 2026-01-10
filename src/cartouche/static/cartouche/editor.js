@@ -163,7 +163,10 @@
       const result = await res.json();
       el.classList.toggle("cartouche--ok", result.ok);
       el.classList.toggle("cartouche--err", !result.ok);
-      if (result.ok) el.dataset.orig = newVal;
+      if (result.ok) {
+        el.dataset.orig = newVal;
+        el.classList.toggle("cartouche--untranslated", newVal === el.dataset.msgid);
+      }
     } catch (err) {
       console.error("Cartouche save failed:", err);
       el.classList.add("cartouche--err");
