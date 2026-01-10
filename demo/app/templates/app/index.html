@@ -27,5 +27,15 @@
     <h2 style="color: #92400e;">{% trans "Untranslated Strings" %}</h2>
     <p>{{ untranslated_note }}</p>
     <p><em>{{ untranslated_action }}</em></p>
+
+    <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e5e7eb;">
+
+    <h2 style="color: #1e40af;">{% trans "Clickable Links Test" %}</h2>
+    <p>
+        <a href="https://django-cartouche.readthedocs.io/en/latest/" target="_blank">{% trans "Visit package documentation" %}</a>
+    </p>
+    <p>
+        <button type="button" onclick="alert('Button clicked!')">{% trans "Click this button" %}</button>
+    </p>
 </body>
 </html>

@@ -62,3 +62,37 @@
     text-decoration-style: dotted;
   }
 }
+
+.cartouche-menu {
+  position: fixed;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 4px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.cartouche-menu-btn {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  color: #374151;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+  font-size: 14px;
+}
+
+.cartouche-menu-btn:hover {
+  background: #f3f4f6;
+}
+
+.cartouche-menu-divider {
+  color: #d1d5db;
+}

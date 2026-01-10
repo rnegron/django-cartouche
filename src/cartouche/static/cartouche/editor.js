@@ -20,11 +20,65 @@
     "IFRAME",
   ]);
 
+  let currentMenu = null;
+
   function walk(node) {
     if (node.nodeType === Node.TEXT_NODE) {
       processText(node);
     } else if (node.nodeType === Node.ELEMENT_NODE && !SKIP.has(node.tagName)) {
       for (const child of Array.from(node.childNodes)) walk(child);
+    }
+  }
+
+  function isInsideClickable(node) {
+    let parent = node.parentElement;
+    while (parent && parent !== document.body) {
+      if (parent.tagName === "A" || parent.tagName === "BUTTON" || parent.onclick) {
+        return parent;
+      }
+      parent = parent.parentElement;
+    }
+    return null;
+  }
+
+  function showMenu(span, link) {
+    closeMenu();
+
+    const menu = document.createElement("div");
+    menu.className = "cartouche-menu";
+    menu.innerHTML = `
+      <button class="cartouche-menu-btn" data-action="edit">Edit</button>
+      <span class="cartouche-menu-divider">|</span>
+      <button class="cartouche-menu-btn" data-action="open">Open</button>
+    `;
+
+    document.body.appendChild(menu);
+    const rect = span.getBoundingClientRect();
+    menu.style.top = `${rect.bottom + window.scrollY + 4}px`;
+    menu.style.left = `${rect.left + window.scrollX}px`;
+
+    menu.querySelector('[data-action="edit"]').onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeMenu();
+      span.contentEditable = "true";
+      span.focus();
+    };
+
+    menu.querySelector('[data-action="open"]').onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeMenu();
+      link.click();
+    };
+
+    currentMenu = menu;
+  }
+
+  function closeMenu() {
+    if (currentMenu) {
+      currentMenu.remove();
+      currentMenu = null;
     }
   }
 
@@ -39,11 +93,24 @@
 
       const span = document.createElement("span");
       span.className = entry.translated ? "cartouche" : "cartouche cartouche--untranslated";
-      span.contentEditable = "true";
       span.textContent = msgstr;
       span.dataset.msgid = entry.msgid;
       span.dataset.ctx = entry.ctx || "";
       span.dataset.orig = msgstr;
+
+      const clickableParent = isInsideClickable(node);
+
+      if (clickableParent) {
+        span.contentEditable = "false";
+        span.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          showMenu(span, clickableParent);
+        });
+      } else {
+        span.contentEditable = "true";
+      }
+
       span.addEventListener("blur", onBlur);
       span.addEventListener("keydown", onKey);
 
@@ -102,4 +169,10 @@
   }
 
   walk(document.body);
+
+  document.addEventListener("click", (e) => {
+    if (currentMenu && !currentMenu.contains(e.target) && !e.target.classList.contains("cartouche")) {
+      closeMenu();
+    }
+  });
 })();
