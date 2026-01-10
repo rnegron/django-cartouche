@@ -7,6 +7,7 @@ import polib
 from django.apps import apps
 from django.conf import settings
 from django.core.management import call_command
+from django.utils.translation import trans_real
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -45,6 +46,8 @@ def update_translation(
     po.save()
 
     call_command("compilemessages", locale=[locale], verbosity=0)
+    # Clear Django's translation cache so the new .mo file is loaded on next request
+    trans_real._translations.clear()
     return po_path
 
 
