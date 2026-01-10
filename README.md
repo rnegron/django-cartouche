@@ -67,6 +67,8 @@ The editor only activates when `DEBUG=True`, but following these practices ensur
 
 When a page renders, django-cartouche tracks all translation calls (`gettext`, `pgettext`) and injects a manifest of translated strings into the HTML response. The frontend script then walks the DOM, finds matching text, and wraps it in editable spans.
 
+**Clickable Elements**: When translated text appears inside links or buttons, clicking shows an "Edit | Open" menu. Choose "Edit" to modify the translation or "Open" to navigate normally. Regular text outside clickable elements can be edited with a direct click.
+
 When you edit a string and save (blur or press Enter):
 
 1. The original source string (`msgid`) is used to locate the entry in your `.po` file
