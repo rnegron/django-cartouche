@@ -1,67 +1,58 @@
-from __future__ import annotations
-
+import re
+import subprocess
+import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
+from tempfile import TemporaryDirectory
+from threading import Lock
 
 import polib
 from django.apps import apps
 from django.conf import settings
-from django.core.management import call_command
+from django.utils.translation import to_locale
 
-if TYPE_CHECKING:
-    from collections.abc import Iterator
+_catalog_lock = Lock()
 
 
-def find_po_entry(
-    msgid: str,
-    locale: str,
-    context: str | None = None,
-) -> tuple[Path, polib.POFile, polib.POEntry] | None:
-    """Returns (po_path, po_file, entry) or None if not found."""
-    for locale_dir in _locale_dirs():
-        po_path = locale_dir / locale / "LC_MESSAGES" / "django.po"
-        if not po_path.exists():
-            continue
-        try:
-            po = polib.pofile(str(po_path))
-        except OSError:
-            continue
-        entry = po.find(msgid, msgctxt=context)
-        if entry:
-            return po_path, po, entry
-    return None
+def _locale_dirs():
+    yield from map(Path, settings.LOCALE_PATHS)
+    project = Path(getattr(settings, "BASE_DIR", ".")).resolve()
+    environment = Path(sys.prefix).resolve()
+    for app in apps.get_app_configs():
+        root = (Path(app.path) / "locale").resolve()
+        if root.is_relative_to(project) and not root.is_relative_to(environment):
+            yield root
 
 
 def update_translation(
-    msgid: str,
-    new_msgstr: str,
-    locale: str,
-    context: str | None = None,
+    msgid: str, new_msgstr: str, locale: str, context: str | None = None
 ) -> Path | None:
-    """Returns .po path on success, None if msgid not found."""
-    result = find_po_entry(msgid, locale, context)
-    if not result:
-        return None
+    if not re.fullmatch(r"[a-zA-Z]{2,3}(?:[-_][a-zA-Z0-9]{2,8})*", locale):
+        raise ValueError("Invalid locale")
 
-    po_path, po, entry = result
-    entry.msgstr = new_msgstr
-    if "fuzzy" in entry.flags:
-        entry.flags.remove("fuzzy")
-    po.save()
+    locale = to_locale(locale.replace("_", "-"))
+    with _catalog_lock:
+        for root in _locale_dirs():
+            path = root / locale / "LC_MESSAGES" / "django.po"
+            if not path.is_file():
+                continue
+            po = polib.pofile(str(path))
+            entry = po.find(msgid, msgctxt=context)
+            if not entry or entry.msgid_plural:
+                continue
 
-    try:
-        call_command("compilemessages", locale=[locale], verbosity=0)
-    except Exception as e:
-        raise RuntimeError(f"compilemessages failed: {e}") from e
-
-    # Django's autoreload watches .mo files and clears translation caches
-    # automatically (see django/utils/translation/reloader.py)
-    return po_path
+            entry.msgstr = new_msgstr
+            entry.flags = [flag for flag in entry.flags if flag != "fuzzy"]
+            _save(po, path)
+            return path
+    return None
 
 
-def _locale_dirs() -> Iterator[Path]:
-    yield from (Path(p) for p in getattr(settings, "LOCALE_PATHS", []))
-    for config in apps.get_app_configs():
-        app_locale = Path(config.path) / "locale"
-        if app_locale.is_dir():
-            yield app_locale
+def _save(po: polib.POFile, path: Path) -> None:
+    with TemporaryDirectory(dir=path.parent) as directory:
+        source = Path(directory) / path.name
+        binary = source.with_suffix(".mo")
+        po.save(str(source))
+        if subprocess.run(["msgfmt", "--check-format", "-o", binary, source]).returncode:
+            raise ValueError("Invalid translation")
+        source.replace(path)
+        binary.replace(path.with_suffix(".mo"))
