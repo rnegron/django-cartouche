@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: django-cartouche 0.1.0\n"
+"Project-Id-Version: django-cartouche\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-26 10:23-0400\n"
+"POT-Creation-Date: 2026-12-16 17:59-0600\n"
 "PO-Revision-Date: 2025-01-01 00:00+0000\n"
 "Last-Translator: Demo <demo@example.com>\n"
 "Language-Team: Spanish\n"
@@ -16,31 +16,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: app/templates/app/index.html:27
+#: app/templates/app/index.html:33
 msgid "Untranslated Strings"
 msgstr ""
 
+#: app/templates/app/index.html:39
+msgid "Clickable Links Test"
+msgstr "Prueba de enlaces"
+
+#: app/templates/app/index.html:41
+msgid "Visit package documentation"
+msgstr "Visitar la documentación del paquete"
+
+#: app/templates/app/index.html:44
+msgid "Show greeting"
+msgstr "Mostrar saludo"
+
+#: app/views.py:7
+msgid "Hello, world!"
+msgstr "¡Hola, mundo!"
+
 #: app/views.py:8
-msgid "Welcome"
-msgstr "Bienvenido"
+msgid "Click the greeting above to edit it."
+msgstr "Haz clic en el saludo para editarlo."
 
 #: app/views.py:9
-msgid "Hello, world!"
-msgstr "Hola, mundo!"
+msgid "Press Enter to save or Escape to cancel."
+msgstr "Pulsa Enter para guardar o Escape para cancelar."
 
 #: app/views.py:10
-msgid "This is a demo of django-cartouche."
-msgstr "Esta es una demo de django-cartouche."
-
-#: app/views.py:11
-msgid "Blue underline = translated. Orange = untranslated. Click to edit."
-msgstr ""
-"Subrayado azul = traducido. Naranja = sin traducir. Haz clic para editar."
-
-#: app/views.py:13
 msgid "This string has no translation yet."
 msgstr ""
 
-#: app/views.py:14
+#: app/views.py:11
 msgid "Add a translation by clicking here."
 msgstr ""

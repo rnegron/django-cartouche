@@ -1,27 +1,24 @@
 # django-cartouche
 
-Inline .po translation editing for Django. Click on any translated string in the browser to edit it directly during development.
+Click an underlined phrase on your Django site to edit its translation. When you save, Cartouche updates the local `.po` file and compiles it for Django.
 
-## How It Works
+[Install Cartouche](installation.md) · [Configure Django](configuration.md) · [Use the editor](editing.md)
 
-When running with `DEBUG=True`, django-cartouche:
+## Try the Spanish demo
 
-1. Tracks all `gettext` and `pgettext` calls during request processing
-2. Injects an editor overlay into HTML responses
-3. Highlights strings with visual indicators (blue for translated, amber for untranslated)
-4. Makes strings clickable and editable inline
-5. Saves changes directly to your `.po` files and recompiles messages
+The demo requires Python 3.11 or later, [uv](https://docs.astral.sh/uv/) and [GNU gettext](installation.md#check-gnu-gettext).
 
-## Quick Start
+```bash
+git clone https://github.com/rnegron/django-cartouche.git
+cd django-cartouche/demo
+uv run python manage.py compilemessages
+uv run python manage.py runserver
+```
 
-1. [Install](installation.md) as a dev dependency
-2. Add `cartouche` to `INSTALLED_APPS`
-3. Add `CartoucheMiddleware` after `LocaleMiddleware`
-4. Include URLs and set `<html lang="{{ LANGUAGE_CODE }}">`
+1. In [the demo](http://127.0.0.1:8000/), replace **¡Hola, mundo!** with **¡Buenos días!** and press **Enter**. Reload the page. Check the entry in `demo/locale/es/LC_MESSAGES/django.po`.
+2. Replace **Untranslated Strings** with **Textos sin traducir**. Press **Escape** to discard the edit.
+3. Click **Mostrar saludo**. Choose **Edit text** to translate the label or **Show greeting** to run the button's action.
 
-See [Configuration](configuration.md) for complete setup instructions.
+![Spanish demo with the Edit text and Show greeting actions beneath Mostrar saludo](demo.png)
 
-## Requirements
-
-- Python 3.10+
-- Django 4.2+
+Clear a translation and save to restore the source text.

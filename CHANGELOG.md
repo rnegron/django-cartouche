@@ -1,9 +1,27 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## Unreleased
+
+### Compatibility
+
+- Cartouche now requires Python 3.11 or later and Django 5.2 or later.
+- If you keep catalogs outside `BASE_DIR`, add their directories to `LOCALE_PATHS`.
+
+### Editor
+
+- Press **F2** on a link or button to edit its label or use the control. The menu names the action for each control.
+- Dotted underlines mark translations that differ from the source. Dashed underlines mark text that matches it.
+- Cartouche matches whole text nodes and skips ambiguous matches. Saving a label updates its other copies on the page.
+- The editor confirms saves and restores the previous text if a save fails.
+
+### Catalogs and tracking
+
+- Cartouche tracks translations only during a request.
+- Regional language codes such as `pt-br` now select the corresponding catalog directory, such as `pt_BR`.
+- Cartouche validates edits with GNU gettext before replacing the catalog files.
+- The Spanish demo includes translations for the link and button labels.
 
 ## v0.3.2 (2026-01-10)
 

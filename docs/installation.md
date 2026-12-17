@@ -1,30 +1,30 @@
 # Installation
 
-django-cartouche should only be installed as a development dependency.
+Cartouche requires Python 3.11 or later, Django 5.2 or later and GNU gettext.
 
-## Using pip
-
-```bash
-pip install django-cartouche --group dev
-```
-
-## Using uv
+## Check GNU gettext
 
 ```bash
-uv add django-cartouche --dev
+msgfmt --version
+xgettext --version
 ```
 
-## Using poetry
+Cartouche uses `msgfmt` to validate and compile edits. Django uses `xgettext` to extract messages.
 
-```bash
-poetry add django-cartouche --group dev
-```
+| Platform | Install |
+| --- | --- |
+| macOS with Homebrew | `brew install gettext` |
+| Debian or Ubuntu | `sudo apt install gettext` |
+| Fedora | `sudo dnf install gettext` |
 
-## Requirements
+## Install the development dependency
 
-- Python 3.10 or higher
-- Django 4.2 or higher
+| Tool | Command |
+| --- | --- |
+| uv | `uv add --dev django-cartouche` |
+| pip | `python -m pip install django-cartouche` |
+| Poetry | `poetry add --group dev django-cartouche` |
 
-## Next Steps
+Use `cartouche` in Django settings and Python imports.
 
-After installation, see [Configuration](configuration.md) to set up django-cartouche in your project.
+[Configure Django and save your first translation](configuration.md)

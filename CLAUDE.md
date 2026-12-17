@@ -1,91 +1,24 @@
-# CLAUDE.md
+# Working on django-cartouche
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Cartouche edits Django translations in the browser when `DEBUG=True`. Saving an edit updates the local `.po` and `.mo` files.
 
-## Project Overview
+## Development commands
 
-django-cartouche is a Django library for inline .po translation editing. It allows developers to edit translations directly in the browser during development (DEBUG=True only). When a translated string is displayed, users can click on it to edit the translation inline, which updates the .po file and recompiles messages automatically.
+Follow the [development instructions](README.md#development) to run the checks and browser tests. The [demo](README.md#try-the-demo) requires GNU gettext. Edits in the demo change the Spanish catalog in the repository.
 
-## Development Commands
+## Commit messages
 
-```bash
-# Install dependencies
-uv sync
+Run `uv run pre-commit install` once per clone. Commitizen checks that messages follow Conventional Commits. Use `uv run cz commit` for a guided commit.
 
-# Run tests with coverage
-pytest --cov
+Use `feat` for new behavior, `fix` for bug fixes and `perf` for performance improvements. Other types include `docs`, `style`, `refactor`, `test`, `build`, `ci` and `chore`.
 
-# Run the demo server
-cd demo && python manage.py runserver
+The scope and body are optional. For example, `fix(editor): restore focus after cancellation` limits the scope to the editor. Mark a breaking change with `!`, as in `feat!: remove deprecated API`.
 
-# Lint and format
-ruff check src/
-ruff format src/
+## How an edit works
 
-# Compile messages after .po changes
-cd demo && python manage.py compilemessages
+- `tracking.py` records singular messages during a request, even when the translation matches the source. The message ID and context identify an entry.
+- `middleware.py` adds the messages, CSRF token, save URL and editor assets to eligible HTML responses.
+- `static/cartouche/editor.js` matches whole text nodes and skips ambiguous matches. After a successful save, it updates every copy of the edited label.
+- `views.py` validates the request. `compiler.py` locates the catalog and serializes writes within the process. It runs `msgfmt` on a temporary copy before replacing the files.
 
-# Extract messages from source
-cd demo && python manage.py makemessages -l es
-
-# Serve docs locally
-mkdocs serve
-```
-
-## Commit Conventions
-
-This project uses conventional commits enforced by commitizen and pre-commit hooks.
-
-### Setup (one-time)
-
-```bash
-uv run pre-commit install
-```
-
-### Commit Types
-
-- `feat:` - New feature
-- `fix:` - Bug fix
-- `docs:` - Documentation only
-- `style:` - Code style (formatting, no logic change)
-- `refactor:` - Code refactoring (no feature/fix)
-- `perf:` - Performance improvement
-- `test:` - Adding/updating tests
-- `build:` - Build system changes
-- `ci:` - CI configuration
-- `chore:` - Maintenance tasks
-
-### Format
-
-```
-<type>(<scope>): <description>
-
-[optional body]
-```
-
-Breaking changes: Add `!` after type/scope: `feat!: remove deprecated API`
-
-### Interactive Mode
-
-```bash
-uv run cz commit  # Guided commit message creation
-```
-
-## Architecture
-
-The library consists of four main components that work together:
-
-1. **Tracking (`tracking.py`)**: Patches Django's `gettext` and `pgettext` at app startup to log all translation calls per-request using a ContextVar. Only logs entries where the translation differs from the msgid.
-
-2. **Middleware (`middleware.py`)**: Injects a JSON manifest of logged translations plus CSS/JS assets into HTML responses before `</body>`. Only active when `DEBUG=True` and response is HTML.
-
-3. **Frontend (`static/cartouche/editor.js`)**: Walks the DOM to find translated text, wraps matches in contentEditable spans, and POSTs edits to `/cartouche/save/` on blur.
-
-4. **Compiler (`compiler.py`)**: Locates the msgid in .po files (searching LOCALE_PATHS and app locale directories), updates the msgstr, saves, and runs `compilemessages`.
-
-## Integration Points
-
-- Add `"cartouche"` to `INSTALLED_APPS`
-- Add `CartoucheMiddleware` after `LocaleMiddleware`
-- Include `cartouche.urls` at `/cartouche/`
-- Set `lang` attribute on `<html>` element for locale detection
+See [Django settings](docs/configuration.md) and [editor controls](docs/editing.md).

@@ -6,7 +6,7 @@ SECRET_KEY = "django-insecure-demo-only-do-not-use-in-production"
 
 DEBUG = True
 
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
 
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
@@ -17,9 +17,9 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
-    "django.middleware.locale.LocaleMiddleware",
     "cartouche.middleware.CartoucheMiddleware",
 ]
 
@@ -28,35 +28,12 @@ ROOT_URLCONF = "demo.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
         "APP_DIRS": True,
-        "OPTIONS": {
-            "context_processors": [
-                "django.template.context_processors.debug",
-                "django.template.context_processors.request",
-                "django.template.context_processors.i18n",
-            ],
-        },
     },
 ]
 
 LANGUAGE_CODE = "es"
+LANGUAGES = [("es", "Spanish")]
 
-LANGUAGES = [
-    ("en", "English"),
-    ("es", "Spanish"),
-]
-
-LOCALE_PATHS = [
-    BASE_DIR / "locale",
-]
-
-USE_I18N = True
-
-USE_TZ = True
-
-TIME_ZONE = "America/Puerto_Rico"
-
+LOCALE_PATHS = [BASE_DIR / "locale"]
 STATIC_URL = "static/"
-
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

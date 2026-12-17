@@ -7,6 +7,9 @@ repo_name: django-cartouche
 theme:
   name: readthedocs
 
+extra_css:
+  - tables.css
+
 markdown_extensions:
   - admonition
   - tables
@@ -17,4 +20,5 @@ nav:
   - Home: index.md
   - Installation: installation.md
   - Configuration: configuration.md
+  - Using the editor: editing.md
   - Changelog: https://github.com/rnegron/django-cartouche/blob/main/CHANGELOG.md

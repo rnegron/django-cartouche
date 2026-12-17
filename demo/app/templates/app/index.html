@@ -1,10 +1,11 @@
 {% load i18n %}
 <!DOCTYPE html>
-<html lang="es">
+{% get_current_language as language %}
+<html lang="{{ language }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
+    <title>django-cartouche · Demo</title>
     <style>
         body {
             font-family: system-ui, -apple-system, sans-serif;
@@ -13,29 +14,35 @@
             padding: 0 1rem;
             line-height: 1.6;
         }
-        h1 { color: #1e40af; }
+        header { font-weight: 600; color: #475569; }
+        h1, h2 { color: #1e40af; line-height: 1.2; }
+        hr { margin: 2rem 0; border: 0; border-top: 1px solid #e5e7eb; }
+        button { font: inherit; padding: .4rem .8rem; cursor: pointer; }
         p { color: #374151; }
     </style>
 </head>
 <body>
-    <h1>{{ greeting }}</h1>
-    <p>{{ description }}</p>
-    <p><em>{{ instructions }}</em></p>
+    <header>django-cartouche · {{ language }}</header>
+    <main>
+        <h1>{{ greeting }}</h1>
+        <p>{{ description }}</p>
+        <p><em>{{ instructions }}</em></p>
 
-    <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e5e7eb;">
+        <hr>
 
-    <h2 style="color: #92400e;">{% trans "Untranslated Strings" %}</h2>
-    <p>{{ untranslated_note }}</p>
-    <p><em>{{ untranslated_action }}</em></p>
+        <h2 style="color: #92400e;">{% translate "Untranslated Strings" %}</h2>
+        <p>{{ untranslated_note }}</p>
+        <p><em>{{ untranslated_action }}</em></p>
 
-    <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e5e7eb;">
+        <hr>
 
-    <h2 style="color: #1e40af;">{% trans "Clickable Links Test" %}</h2>
-    <p>
-        <a href="https://django-cartouche.readthedocs.io/en/latest/" target="_blank">{% trans "Visit package documentation" %}</a>
-    </p>
-    <p>
-        <button type="button" onclick="alert('Button clicked!')">{% trans "Click this button" %}</button>
-    </p>
+        <h2>{% translate "Clickable Links Test" %}</h2>
+        <p>
+            <a href="https://django-cartouche.readthedocs.io/en/latest/" target="_blank">{% translate "Visit package documentation" %}</a>
+        </p>
+        <p>
+            <button type="button" onclick="alert('¡Hola, mundo!')">{% translate "Show greeting" %}</button>
+        </p>
+    </main>
 </body>
 </html>
